@@ -27,5 +27,5 @@ A host that must keep a single entity manager sets `nowo_working_time.doctrine.e
 uses the default one with explicit transactions (contract Q-O3a). The container build fails with the fix when the
 configured manager is not declared.
 
-Requirements: PHP >= 8.2 < 8.6, Symfony 7.4 / 8.x, Doctrine DBAL 3.8+ / 4 and ORM 3.7+, `nowo-tech/ui-kit-bundle`,
+Requirements: PHP >= 8.2 < 8.7, Symfony 7.4 / 8.x, Doctrine DBAL 3.8+ / 4 and ORM 3.7+, `nowo-tech/ui-kit-bundle`,
 `nowo-tech/form-kit-bundle`, `nowo-tech/outbound-url-guard-bundle`.
