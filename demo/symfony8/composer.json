@@ -1,6 +1,6 @@
 {
     "name": "nowo-tech/working-time-demo-symfony8",
-    "description": "Working Time Bundle demo (Symfony 8.1, FrankenPHP worker mode, MySQL, UiKit + FormKit)",
+    "description": "Working Time Bundle demo (Symfony 8.2, FrankenPHP worker mode, MySQL, UiKit + FormKit)",
     "type": "project",
     "license": "MIT",
     "require": {
@@ -13,18 +13,18 @@
         "nowo-tech/ui-kit-bundle": "^2.60",
         "nowo-tech/working-time-bundle": "@dev",
         "php": ">=8.4,<8.6",
-        "symfony/asset": "8.1.*",
-        "symfony/console": "8.1.*",
-        "symfony/dotenv": "8.1.*",
-        "symfony/form": "8.1.*",
-        "symfony/framework-bundle": "8.1.*",
-        "symfony/runtime": "8.1.*",
-        "symfony/security-bundle": "8.1.*",
-        "symfony/security-csrf": "8.1.*",
-        "symfony/translation": "8.1.*",
-        "symfony/twig-bundle": "8.1.*",
-        "symfony/validator": "8.1.*",
-        "symfony/yaml": "8.1.*",
+        "symfony/asset": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/form": "8.2.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/security-csrf": "8.2.*",
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/validator": "8.2.*",
+        "symfony/yaml": "8.2.*",
         "twig/extra-bundle": "^3.12",
         "twig/string-extra": "^3.12"
     },
@@ -74,13 +74,13 @@
     "require-dev": {
         "nowo-tech/hot-reload-bundle": "^1.4",
         "nowo-tech/twig-inspector-bundle": "^1.0",
-        "symfony/debug-bundle": "8.1.*",
-        "symfony/web-profiler-bundle": "8.1.*"
+        "symfony/debug-bundle": "8.2.*",
+        "symfony/web-profiler-bundle": "8.2.*"
     },
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     }
 }
