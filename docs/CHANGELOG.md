@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Documentation
 
+- ROADMAP: the open-gaps list matches the 2026-11-30 re-audit (all closed except REQ-RUNTIME-004, not this bundle's wave
+  yet) and records the REQ-RUNTIME-004 plan: one typed settings port, env-only list, per-use reads, no build yet.
 - Spec Kit baseline re-audited by hand (REQ-SPECKIT-001 / 003): `specs/001-baseline/code-inventory.md` maps all 339
   files of `src/` (was 333; the six 0.4.0 files were missing) in 22 categories, each row saying what the file does and
   its `FR-*` IDs; `spec.md` describes v0.4.0 (summary, user scenarios US-01 to US-09, key entities, non-goals, SC

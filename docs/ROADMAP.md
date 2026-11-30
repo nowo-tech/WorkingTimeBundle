@@ -39,12 +39,21 @@ approval chain and the per-worker lock are not built) and no open pull request.
 - **Slices left:** S3 only (see its content in the contract, section 19). The items under "After 1.0" are not
   needed for 1.0.0; the owner placed shared-terminal clock-in, allowed networks and shift planning after it.
   This is a medium distance: one large slice.
-- **Open REQ gaps** (re-audit 2026-11-22, graded at v0.3.0): REQ-DEMO-013 (embed the committed WebP screenshots in
-  the README), REQ-SPECKIT-001 / 003 (code inventory misses `HostWriteProbe.php`), REQ-SF-004 (routes built by
-  `UiRouteLoader`, no `#[Route]` attributes; needs attribute routes or an owner exemption), REQ-MSG-001
-  (the `#[AsMessageHandler]` part shipped in 0.3.1; the retry and failure-transport docs are still missing on `main`).
-- **Already in an open pull request:** #13 (`fix/req-gaps`) closes REQ-DEMO-013, REQ-MSG-001 (the retry docs) and the
-  REQ-SF-004 rule 8 exception.
+- **Open REQ gaps** (re-audit 2026-11-30, graded at v0.4.0 plus `main`): none blocking. REQ-DEMO-013, REQ-SPECKIT-001 /
+  003, REQ-SF-004 (owner exemption, rule 8: programmatic `UiRouteLoader`, route list tested) and REQ-MSG-001 (handler
+  attribute, retry and failure-transport docs) are closed. REQ-RUNTIME-004 stays ⚠️ until its wave starts; the plan is
+  below.
+- **REQ-RUNTIME-004 plan (runtime settings through a provider port; wave not reached, nothing built yet):** one typed
+  `WorkingTimeSettingsProviderInterface` in `Domain\Port` (no framework types) serving the env-style values the
+  services read today from the bundle config: `register.retention_years` default, `export.download_days`,
+  `leave.lock.wait_seconds` / `ttl_seconds`, the holiday provider `timeout` and `*_ttl`, `file.max_rows` /
+  `max_bytes`. The default adapter keeps today's behaviour (bundle config; InstanceSettings only when that bundle is
+  installed and the host opts in); a host overrides it by aliasing the port. Env-only and never read from the
+  database: `holidays.providers.*.base_uri` and `outbound_guard` (outbound endpoints, rule 8), `doctrine.*`,
+  `register.pdf.*` (fixed), part toggles, `integrity.purge_guard` and anything decided at container build. The bundle
+  clamps every value it gets (retention 4..10 fails closed). Consumers must ask the port on each use (no compile-time
+  `%env()%` branching). Needs a `docs/CONFIGURATION.md` settings table (key, type, default, secret, env-only) and a
+  `settings()` list in code. Planned as one minor when the wave reaches the bundle.
 - **REQ-SEC-004:** appendices UZ to UZ10 cover 0.3.0 (PR #7, release OK). No appendix covers v0.3.1 (a small
   change). S3 is an immediate audit by the contract (permissions, health data, leave race), then the batch audit
   before 1.0.0.
