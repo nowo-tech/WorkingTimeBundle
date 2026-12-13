@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 0.4.1](#to-041)
 - [To 0.4.0](#to-040)
 - [To 0.3.1](#to-031)
 - [To 0.3.0](#to-030)
@@ -12,6 +13,14 @@
 - [To 0.1.0](#to-010)
 
 ## Unreleased
+
+## To 0.4.1
+
+From **0.4.0**:
+
+```bash
+composer update nowo-tech/working-time-bundle
+```
 
 ## To 0.4.0
 
