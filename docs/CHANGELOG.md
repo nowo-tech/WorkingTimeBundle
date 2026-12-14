@@ -19,6 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Allow nowo-tech/time-track-bundle ^2.11 (dev constraint `^1.28 || ^2.11`; the lock moves to 2.11.1). The TimeTrack bridge test stubs whichever task provider port exists.
+
 ## [0.4.1] - 2026-12-13
 
 ### Documentation

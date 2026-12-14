@@ -7,7 +7,6 @@ namespace Nowo\WorkingTimeBundle\Tests\Unit\Bridge;
 use DateTimeImmutable;
 use Nowo\TimeTrackBundle\Entity\ActiveTimer;
 use Nowo\TimeTrackBundle\Enum\ClientType;
-use Nowo\TimeTrackBundle\Integration\TaskProviderInterface;
 use Nowo\TimeTrackBundle\Repository\ActiveTimerRepositoryInterface;
 use Nowo\TimeTrackBundle\Repository\TimeEntryRepositoryInterface;
 use Nowo\TimeTrackBundle\Service\TimerService;
@@ -30,6 +29,7 @@ use Nowo\WorkingTimeBundle\Domain\Register\Read\DayRecordBuilder;
 use Nowo\WorkingTimeBundle\Domain\Shared\TenantRef;
 use Nowo\WorkingTimeBundle\Domain\Shared\WorkerRef;
 use Nowo\WorkingTimeBundle\Tests\Unit\Support\Fx;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use stdClass;
@@ -102,7 +102,7 @@ final class BridgesTest extends TestCase
         };
         $active = new ActiveTimer($user, 'task-1', 'Task', null, ClientType::Web);
         $timers->expects(self::exactly(3))->method('findByUserId')->willReturnOnConsecutiveCalls(null, $active, null);
-        $service   = new TimerService($this->createStub(TaskProviderInterface::class), $timers, $this->createStub(TimeEntryRepositoryInterface::class), $this->createStub(EventDispatcherInterface::class));
+        $service   = new TimerService($this->taskProviderStub(), $timers, $this->createStub(TimeEntryRepositoryInterface::class), $this->createStub(EventDispatcherInterface::class)); // @phpstan-ignore argument.type (stub class chosen at run time, see taskProviderStub())
         $tokens    = new TokenStorage();
         $directory = $this->createStub(WorkerDirectoryInterface::class);
         $directory->method('current')->willReturn(new WorkerRef('ana'));
@@ -113,5 +113,19 @@ final class BridgesTest extends TestCase
         $link->stopRunning(new TenantRef('t'), new WorkerRef('bob'), new DateTimeImmutable());
         $link->stopRunning(new TenantRef('t'), new WorkerRef('ana'), new DateTimeImmutable());
         $link->stopRunning(new TenantRef('t'), new WorkerRef('ana'), new DateTimeImmutable());
+    }
+
+    /**
+     * TimeTrack 2.0 moved the task provider port from `Integration\TaskProviderInterface` to
+     * `Port\Internal\TaskProviderInterface`; the bundle allows `^1.28 || ^2.11`, so the stub follows whichever exists.
+     */
+    private function taskProviderStub(): Stub
+    {
+        $interface = interface_exists('Nowo\\TimeTrackBundle\\Port\\Internal\\TaskProviderInterface')
+            ? 'Nowo\\TimeTrackBundle\\Port\\Internal\\TaskProviderInterface'
+            : 'Nowo\\TimeTrackBundle\\Integration\\TaskProviderInterface';
+
+        // The interface name is only known at run time: PHPStan cannot narrow it to the one class the installed TimeTrack has.
+        return $this->createStub($interface); // @phpstan-ignore argument.type
     }
 }
