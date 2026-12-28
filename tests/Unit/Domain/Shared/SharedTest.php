@@ -277,7 +277,7 @@ final class SharedTest extends TestCase
 
     public function testPermissionValues(): void
     {
-        self::assertSame('manage_team', WorkingTimePermission::ManageTeam->value);
+        self::assertSame(WorkingTimePermission::ManageTeam, WorkingTimePermission::from('manage_team'));
         self::assertCount(9, WorkingTimePermission::cases());
     }
 }

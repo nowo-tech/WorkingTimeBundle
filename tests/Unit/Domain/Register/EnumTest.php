@@ -60,7 +60,7 @@ final class EnumTest extends TestCase
     public function testBeaconStoresAmendAsChange(): void
     {
         self::assertSame(CorrectionOperation::Change, CorrectionOperation::from('amend'));
-        self::assertSame(1, ChainFormat::Beacon->value);
-        self::assertSame(2, ChainFormat::Bundle->value);
+        self::assertSame(ChainFormat::Beacon, ChainFormat::from(1));
+        self::assertSame(ChainFormat::Bundle, ChainFormat::from(2));
     }
 }
