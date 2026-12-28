@@ -46,7 +46,7 @@ final class HolidayModelsTest extends TestCase
         self::assertSame(HolidayOrigin::FestivosIo, HolidayOrigin::ofProvider('festivos_io'));
         self::assertSame(HolidayOrigin::OpenHolidays, HolidayOrigin::ofProvider('openholidays'));
         self::assertSame(HolidayOrigin::Provider, HolidayOrigin::ofProvider('boe_feed'));
-        self::assertSame('file', HolidayOrigin::Import->value, 'Beacon\'s stored value');
+        self::assertSame(HolidayOrigin::Import, HolidayOrigin::from('file'), 'Beacon\'s stored value');
         self::assertSame('holiday.origin.manual', HolidayOrigin::Manual->labelKey());
         self::assertSame('holiday.import.status.other_scope', ImportStatus::OtherScope->labelKey());
     }
